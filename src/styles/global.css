@@ -1,0 +1,111 @@
+:root {
+  --page: light-dark(#f7f6f2, #171a20);
+  --panel: light-dark(#ecebe5, #21252d);
+  --card-hover: light-dark(#e2e1d9, #2a2f39);
+  --panel-hover: light-dark(#e0dfd6, #2c323d);
+  --text: light-dark(#1d2129, #f0f2f5);
+  --muted: light-dark(#59606d, #a7aebb);
+}
+
+/* Hover growth animates this number instead of transform itself. Browsers stretch
+   a snapshot while transform animates, which blurs text; this redraws every frame.
+   It rests just above 1 because text is rounded to pixels differently at exactly 1,
+   which made it jump by 1px when the growth started. */
+@property --grow { syntax: '<number>'; inherits: true; initial-value: 1.0001; }
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: 0 1.25rem 5rem;
+  background: var(--page);
+  color: var(--text);
+  font: 1.125rem/1.55 'Inter Variable', system-ui, sans-serif;
+}
+
+h1 { font-size: clamp(2.25rem, 7vw, 3.5rem); line-height: 1.1; }
+h2 { margin-bottom: 1rem; font-size: 1.75rem; }
+h3 { font-size: 1.125rem; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+
+.button { display: inline-block; padding: 0.35rem 0.8rem; border-radius: 8px; transform: scale(var(--grow)); transform-origin: 50% 1.63rem; }
+.button:hover { background: var(--panel-hover); --grow: 1.08; }
+.project .button { background: var(--panel); }
+.project .button:hover { background: var(--panel-hover); }
+.button { transition: background-color 0.4s ease-out, --grow 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+header, nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+header { padding-block: 1.5rem; }
+header nav { margin-left: auto; }
+
+.theme {
+  display: grid;
+  padding: 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.theme:hover { color: var(--text); }
+
+.intro { padding: clamp(1.5rem, 5vw, 3rem); border-radius: 8px; background: var(--panel); }
+.who { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
+.portrait {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  background: #2f3a5f;
+  color: #fff;
+  font-size: 2.75rem;
+  object-fit: cover;
+}
+.intro p { max-width: 48rem; }
+.tagline { margin-bottom: 0.75rem; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.5rem; }
+.intro .links a { display: flex; align-items: center; gap: 0.5rem; }
+.intro .links a:hover { color: var(--muted); }
+
+#projects { padding-top: 3rem; }
+.projects { display: grid; gap: 1.25rem; container-type: inline-size; }
+.projects li { --width: 100cqw; }
+@media (min-width: 42rem) {
+  .projects { grid-template-columns: 1fr 1fr; }
+  .projects li { --width: calc(50cqw - 0.625rem); }
+}
+.projects li {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--panel);
+  /* Kept with reduced motion too: a small ease is gentler than a sudden jump. */
+  transform: scale(var(--grow));
+  /* Grow around the title's baseline, just below the 5:3 image. Sharp text can only
+     sit on whole pixels vertically, so any drift would show as 1px jumps. */
+  transform-origin: 50% calc(var(--width) * 0.6 + 2.18rem);
+  transition: background-color 0.4s ease-out, --grow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.projects img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }
+.projects h3 { padding: 0.9rem 1rem 0; }
+/* The title link covers its whole card. */
+.projects a::after { content: ''; position: absolute; inset: 0; border-radius: 8px; }
+.projects li:has(a):is(:hover, :focus-within) { background: var(--card-hover); --grow: 1.03; }
+.projects a:focus-visible { outline: none; }
+.projects a:focus-visible::after { outline: 2px solid currentColor; outline-offset: -4px; }
+.projects p { padding: 0.15rem 1rem 1.1rem; color: var(--muted); font-size: 1rem; translate: 0 calc((1 - var(--grow)) * 1.75rem); }
+
+.project { padding-top: clamp(1rem, 4vw, 2rem); }
+.project h1 { margin-bottom: 0.75rem; overflow-wrap: break-word; }
+.prose { margin-block: 2.5rem; }
+.prose > * + * { margin-top: 1rem; }
+.prose h2 { margin: 2.5rem 0 0; font-size: 1.5rem; }
+.prose ul { padding-left: 1.25rem; list-style: disc; }
+.prose img { display: block; width: 100%; height: auto; border-radius: 8px; }
+@media (min-width: 42rem) { .prose img { width: 90%; } }
+.prose table { border-collapse: collapse; }
+.prose th, .prose td { padding: 0.4rem 1.5rem 0.4rem 0; border-bottom: 1px solid var(--panel); text-align: left; }
