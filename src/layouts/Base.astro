@@ -1,13 +1,15 @@
 ---
-import '@fontsource-variable/inter';
+import '@fontsource-variable/geist';
 import '../styles/global.css';
 import ThemeToggle from '../components/ThemeToggle';
+import ContactLinks from '../components/ContactLinks.astro';
 import { site } from '../site';
 
 interface Props { title?: string; description?: string }
 const { title, description = site.tagline } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : site.name;
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const shareImage = new URL(`${home}share.png`, Astro.site ?? Astro.url);
 ---
 <!doctype html>
 <html lang="en">
@@ -18,6 +20,9 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={shareImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={`${home}favicon.svg`} />
     <script is:inline>
       // Runs before the first paint so a saved theme does not flash.
@@ -27,6 +32,7 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     </script>
   </head>
   <body>
+    <a class="button primary skip" href="#content">Skip to content</a>
     <header>
       {title && <a class="button" href={home}>Home</a>}
       <nav>
@@ -34,6 +40,25 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         <ThemeToggle client:load />
       </nav>
     </header>
-    <main><slot /></main>
+    <main id="content"><slot /></main>
+    <footer>
+      <p>Get in touch</p>
+      <ContactLinks />
+    </footer>
+    <script>
+      // Fade in blocks that start below the screen, once each.
+      const observer = new IntersectionObserver((entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          (target as HTMLElement).dataset.reveal = 'shown';
+          observer.unobserve(target);
+        }
+      }, { rootMargin: '0px 0px -5% 0px' });
+      for (const el of document.querySelectorAll<HTMLElement>('.projects li, .prose > *, footer')) {
+        if (el.getBoundingClientRect().top < innerHeight) continue;
+        el.dataset.reveal = 'hidden';
+        observer.observe(el);
+      }
+    </script>
   </body>
 </html>

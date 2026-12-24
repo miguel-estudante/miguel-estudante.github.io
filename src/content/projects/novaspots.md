@@ -1,7 +1,7 @@
 ---
 title: NovaSpots
 summary: A campus map for finding a free room to study in.
-cover: ./novaspots.svg
+cover: ./novaspots-cover.png
 order: 3
 stack: [React, Leaflet, Tailwind CSS]
 links:

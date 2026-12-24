@@ -1,7 +1,7 @@
 ---
 title: Geospatial dashboard
 summary: A map for exploring road accidents in the UK.
-cover: ./geospatial-dashboard.svg
+cover: ./geospatial-dashboard-cover.png
 order: 4
 stack: [JavaScript, Leaflet, Turf, Tailwind CSS, Express, PostgreSQL]
 links:

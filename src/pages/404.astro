@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="Page not found">
+  <article class="project">
+    <h1>Page not found</h1>
+    <p class="lead">This address doesn’t match any page on the site.</p>
+    <div class="prose"><a class="button primary" href={home}>Go to the home page</a></div>
+  </article>
+</Base>

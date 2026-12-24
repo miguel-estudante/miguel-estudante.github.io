@@ -1,0 +1,31 @@
+---
+// Paired bars in a real table, so the numbers stay readable by screen readers.
+interface Props {
+  caption: string;
+  before: string;
+  after: string;
+  rows: { label: string; before: number; after: number }[]; // scores from 0 to 1
+}
+const { caption, before, after, rows } = Astro.props;
+---
+<figure class="results">
+  <table>
+    <caption>{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Entity type</th>
+        <th scope="col"><span class="key" />{before}</th>
+        <th scope="col"><span class="key after" />{after}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <th scope="row">{row.label}</th>
+          <td><span class="bar" style={`--score: ${row.before}`} />{row.before.toFixed(2)}</td>
+          <td><span class="bar after" style={`--score: ${row.after}`} />{row.after.toFixed(2)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</figure>

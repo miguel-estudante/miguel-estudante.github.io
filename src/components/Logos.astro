@@ -1,0 +1,7 @@
+---
+// Adds logos beside the technologies named in whatever it wraps.
+import { addLogos } from '../tech';
+
+const html = addLogos(await Astro.slots.render('default'));
+---
+<Fragment set:html={html} />

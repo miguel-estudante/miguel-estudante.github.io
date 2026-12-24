@@ -8,6 +8,8 @@ stack: [TypeScript, Fastify, PostgreSQL, Vue]
 
 League of Legends patch notes are long, and most of each one is about champions I never pick. patch-digest collects the notes, splits them by champion and puts the ones I play at the top.
 
+![The patch-digest feed, with Kai'Sa's changes at the top of the latest League of Legends patch](./patch-digest-feed.png)
+
 ## How it works
 
 A collector reads the official patch notes page and skips any post it already has. It parses each new post with Cheerio into one section per change, with the category and the champion it affects, and stores the sections in PostgreSQL.

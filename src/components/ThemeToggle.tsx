@@ -2,7 +2,11 @@ export default function ThemeToggle() {
   const toggle = () => {
     const root = document.documentElement;
     const next = getComputedStyle(root).colorScheme === 'dark' ? 'light' : 'dark';
+    // Switch every colour at once instead of letting hover transitions lag behind.
+    root.classList.add('switching');
     root.style.colorScheme = next;
+    void document.body.offsetHeight; // applies the new colours before transitions return
+    requestAnimationFrame(() => root.classList.remove('switching'));
     localStorage.setItem('theme', next);
   };
 

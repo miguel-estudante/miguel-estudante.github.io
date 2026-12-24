@@ -12,6 +12,14 @@ export const collections = {
         cover: image(),
         order: z.number(),
         stack: z.array(z.string()).default([]),
+        results: z
+          .object({
+            caption: z.string(),
+            before: z.string(),
+            after: z.string(),
+            rows: z.array(z.object({ label: z.string(), before: z.number(), after: z.number() })),
+          })
+          .optional(),
         links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
       }),
   }),

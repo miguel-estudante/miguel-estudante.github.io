@@ -1,9 +1,19 @@
 ---
 title: Biomedical entity recognition
-summary: My thesis on training models to tag entities in gut-brain research papers.
+summary: My thesis on training models to tag entities in gut-brain papers.
 cover: ./biomedical-ner.svg
 order: 2
 stack: [Python, PyTorch, GLiNER, Qwen3, DeepSeek]
+results:
+  caption: F1 score by entity type, where 1 is perfect
+  before: Baseline
+  after: With synonyms
+  rows:
+    - { label: Gene, before: 0.29, after: 0.43 }
+    - { label: Bacteria, before: 0.73, after: 0.77 }
+    - { label: Biomedical technique, before: 0.60, after: 0.65 }
+    - { label: Food, before: 0.51, after: 0.45 }
+    - { label: Dietary supplement, before: 0.70, after: 0.63 }
 links:
   - label: Thesis code
     href: https://github.com/miguel-estudante/masters-thesis
@@ -28,12 +38,4 @@ I tried two ways of adding examples:
 
 ## Results
 
-Adding the synonym version of the data helped some types and hurt others. These are F1 scores, where 1 is perfect:
-
-| Entity type | Baseline | With synonyms |
-| --- | --- | --- |
-| Gene | 0.29 | 0.43 |
-| Bacteria | 0.73 | 0.77 |
-| Biomedical technique | 0.60 | 0.65 |
-| Food | 0.51 | 0.45 |
-| Dietary supplement | 0.70 | 0.63 |
+Adding the synonym version of the data helped some types and hurt others.
