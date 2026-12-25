@@ -9,7 +9,8 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",
-    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/sofia-sans": "^5.3.1",
+    "@fontsource/sofia-sans-extra-condensed": "^5.3.1",
     "@iconify-json/logos": "^1.2.21",
     "astro": "^7.5.3",
     "react": "^19.3.1",

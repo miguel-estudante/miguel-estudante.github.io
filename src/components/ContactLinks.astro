@@ -15,7 +15,7 @@ const icons: Record<string, string> = {
     {links.map(({ label, href }) => (
       <li>
         {href ? (
-          <a class="button quiet" href={href}>
+          <a class="button" href={href}>
             {icons[label] && (
               <svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true">
                 <path d={icons[label]} />

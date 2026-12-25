@@ -1,8 +1,9 @@
 ---
 title: patch-digest
 summary: Collects patch notes and picks out the changes to the champions I play.
-cover: ./patch-digest.svg
+cover: ./patch-digest-feed.png
 order: 1
+color: '#ff5a4e'
 stack: [TypeScript, Fastify, PostgreSQL, Vue]
 ---
 

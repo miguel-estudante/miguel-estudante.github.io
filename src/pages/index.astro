@@ -4,41 +4,146 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import ContactLinks from '../components/ContactLinks.astro';
 import Logos from '../components/Logos.astro';
+import ThemeToggle from '../components/ThemeToggle';
 import Base from '../layouts/Base.astro';
 import { site } from '../site';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const email = site.links.find(({ href }) => href.startsWith('mailto:'))?.href.slice('mailto:'.length);
 
-// Picks up src/assets/portrait.jpg (or .png, .webp). Without one, the intro is text only.
+// Picks up src/assets/portrait.jpg (or .png, .webp). Without one, the frame is plain colour.
 const [portrait] = Object.values(
   import.meta.glob<{ default: ImageMetadata }>('../assets/portrait.{jpg,jpeg,png,webp}', { eager: true })
 );
+
+// Projects with text open their own page. The other items only change the panel.
+const items = [
+  { id: 'about', label: 'About', color: site.color },
+  ...projects.map(({ id, data, body }) => ({
+    id,
+    label: data.menu ?? data.title,
+    color: data.color,
+    page: body?.trim() ? `${home}projects/${id}/` : undefined,
+  })),
+  { id: 'contact', label: 'Contact', color: site.contactColor },
+];
 ---
 <Base>
-  <section class="intro">
-    <div>
-      <h1>{site.name}</h1>
-      <p class="lead">{site.tagline}</p>
+  <main id="content" class="pause">
+    <div class="flood" aria-hidden="true"></div>
+    <ThemeToggle client:load />
+    <div class="left">
+      <h1 class="name">{site.name}</h1>
+      <p class="role">{site.tagline}</p>
+      <nav aria-label="Menu">
+        <ul class="menu" style={`--n: ${items.length}`}>
+          {items.map(({ id, label, color, page }, i) => (
+            <li style={`--i: ${i}`}>
+              <a href={page ?? `#panel-${id}`} data-id={id} data-color={color} data-page={page} aria-current={i === 0 ? 'true' : undefined}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
-    <div class="about">
-      <p>{site.intro}</p>
-      <ContactLinks />
-    </div>
-    {portrait && <Image class="portrait" src={portrait.default} alt={site.name} width={960} height={960} fit="cover" loading="eager" />}
-  </section>
-
-  <section id="projects">
-    <h2>Projects</h2>
-    <ul class="projects">
-      {projects.map(({ id, data, body }) => (
-        <li>
-          <Image src={data.cover} alt="" width={1200} height={720} fit="cover" />
-          <h3>{body?.trim() ? <a href={`${home}projects/${id}/`}>{data.title}</a> : data.title}</h3>
-          <p class="summary">{data.summary}</p>
-          {data.stack.length > 0 && <p class="stack"><Logos>{data.stack.slice(0, 3).map((name) => <span>{name}</span>)}</Logos></p>}
-        </li>
+    <div class="stage" style="--d: 0.45s">
+      <section class="panel" id="panel-about" data-on>
+        <div class="pic">{portrait && <Image class="portrait" src={portrait.default} alt={site.name} width={960} height={960} fit="cover" loading="eager" />}</div>
+        <div class="box">
+          <h2>{site.heading}</h2>
+          <p>{site.intro}</p>
+          <ContactLinks />
+        </div>
+      </section>
+      {projects.map(({ id, data }, i) => (
+        <section class="panel" id={`panel-${id}`}>
+          <div class="pic"><Image src={data.cover} alt="" width={1400} loading="eager" fetchpriority="low" /></div>
+          <div class="box">
+            <h2>{data.title}</h2>
+            <p>{data.summary}</p>
+            {data.stack.length > 0 && <p class="stack"><Logos>{data.stack.map((name) => <span>{name}</span>)}</Logos></p>}
+            <ul class="links">
+              {items[i + 1].page && <li><a class="button" href={items[i + 1].page} aria-label={`Read more about ${data.title}`}>Read more</a></li>}
+              {data.links.map(({ label, href }) => <li><a class="button" href={href}>{label}</a></li>)}
+            </ul>
+          </div>
+        </section>
       ))}
-    </ul>
-  </section>
+      <section class="panel" id="panel-contact">
+        <div class="pic">{portrait && <Image class="portrait" src={portrait.default} alt="" width={960} height={960} fit="cover" loading="eager" />}</div>
+        <div class="box">
+          <h2>Get in touch</h2>
+          {email && <p>{email}</p>}
+          <ContactLinks />
+        </div>
+      </section>
+    </div>
+  </main>
+  {/* Inline so that a link such as /#novaspots opens on its item before the first paint. */}
+  <script is:inline>
+    {
+      const root = document.documentElement;
+      const menu = document.querySelector('.menu');
+      const stage = document.querySelector('.stage');
+      const flood = document.querySelector('.flood');
+      const items = [...menu.querySelectorAll('a')];
+      let current = items[0];
+
+      const select = (item) => {
+        if (!item || item === current) return;
+        current.removeAttribute('aria-current');
+        item.setAttribute('aria-current', 'true');
+        document.getElementById(`panel-${current.dataset.id}`).removeAttribute('data-on');
+        document.getElementById(`panel-${item.dataset.id}`).setAttribute('data-on', '');
+        current = item;
+        paint();
+      };
+      // Sweeps the item's colour over the last one, then drops the layers underneath.
+      const paint = () => {
+        const layer = document.createElement('i');
+        layer.style.setProperty('--f', current.dataset.color);
+        flood.append(layer);
+        while (flood.children.length > 3) flood.firstChild.remove();
+        root.style.setProperty('--c', current.dataset.color);
+      };
+      const fromHash = () => {
+        const id = location.hash.slice(1);
+        select(id === 'projects' ? items[1] : items.find((item) => item.dataset.id === id));
+      };
+
+      fromHash();
+      if (!flood.children.length) paint();
+      addEventListener('hashchange', fromHash);
+      const interact = (item) => { stage.style.removeProperty('--d'); select(item); };
+
+      // A short wait, so crossing the menu on the way to the panel does not change it.
+      let timer;
+      menu.addEventListener('pointerover', (event) => {
+        clearTimeout(timer);
+        const item = event.target.closest('a');
+        if (item && event.pointerType === 'mouse') timer = setTimeout(interact, 80, item);
+      });
+      menu.addEventListener('pointerleave', () => clearTimeout(timer));
+      menu.addEventListener('focusin', (event) => {
+        if (event.target.matches(':focus-visible')) interact(event.target);
+      });
+      menu.addEventListener('click', (event) => {
+        const item = event.target.closest('a');
+        if (!item || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        // On a touch screen the first tap shows the panel and the second opens the page.
+        const firstTap = event.pointerType === 'touch' && item !== current;
+        if (item.dataset.page && !firstTap) return;
+        event.preventDefault();
+        interact(item);
+      });
+      addEventListener('keydown', (event) => {
+        const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+        if (!step || event.ctrlKey || event.metaKey || event.altKey) return;
+        // Leave the arrows to scrolling when the page is taller than the window.
+        if (!menu.contains(document.activeElement) && root.scrollHeight > innerHeight) return;
+        event.preventDefault();
+        items[(items.indexOf(current) + step + items.length) % items.length].focus({ focusVisible: true });
+      });
+    }
+  </script>
 </Base>

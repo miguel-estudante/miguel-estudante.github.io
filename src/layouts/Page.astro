@@ -1,0 +1,29 @@
+---
+// Every page except the home page: a coloured opening, text to read, and the contact links.
+import Base from './Base.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import ThemeToggle from '../components/ThemeToggle';
+
+interface Props { title: string; description?: string; lead: string; color?: string }
+const { title, description, lead, color } = Astro.props;
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title={title} description={description} color={color}>
+  <main id="content">
+    <header class="opening">
+      <nav>
+        <a class="button" href={home}>Home</a>
+        <a class="button" href={`${home}#projects`}>Projects</a>
+        <ThemeToggle client:load />
+      </nav>
+      <h1 class="name">{title}</h1>
+      <p class="lead">{lead}</p>
+      <slot name="opening" />
+    </header>
+    <div class="prose"><slot /></div>
+  </main>
+  <footer>
+    <p>Get in touch</p>
+    <ContactLinks />
+  </footer>
+</Base>

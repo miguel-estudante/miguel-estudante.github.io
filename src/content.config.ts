@@ -11,6 +11,8 @@ export const collections = {
         summary: z.string(),
         cover: image(),
         order: z.number(),
+        color: z.string(),
+        menu: z.string().optional(), // a shorter title for the menu
         stack: z.array(z.string()).default([]),
         results: z
           .object({

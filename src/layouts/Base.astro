@@ -1,18 +1,19 @@
 ---
-import '@fontsource-variable/geist';
+import '@fontsource/sofia-sans-extra-condensed/latin-900-italic.css';
+import '@fontsource-variable/sofia-sans';
+import displayFont from '@fontsource/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-900-italic.woff2?url';
+import bodyFont from '@fontsource-variable/sofia-sans/files/sofia-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
-import ThemeToggle from '../components/ThemeToggle';
-import ContactLinks from '../components/ContactLinks.astro';
 import { site } from '../site';
 
-interface Props { title?: string; description?: string }
-const { title, description = site.tagline } = Astro.props;
+interface Props { title?: string; description?: string; color?: string }
+const { title, description = site.tagline, color = site.color } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : site.name;
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const shareImage = new URL(`${home}share.png`, Astro.site ?? Astro.url);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" style={`--c: ${color}`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -24,7 +25,9 @@ const shareImage = new URL(`${home}share.png`, Astro.site ?? Astro.url);
     <meta property="og:image" content={shareImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={`${home}favicon.svg`} />
+    {[displayFont, bodyFont].map((href) => <link rel="preload" as="font" type="font/woff2" crossorigin href={href} />)}
     <script is:inline>
+      document.documentElement.classList.add('js');
       // Runs before the first paint so a saved theme does not flash.
       const theme = localStorage.getItem('theme');
       document.documentElement.style.colorScheme =
@@ -32,33 +35,7 @@ const shareImage = new URL(`${home}share.png`, Astro.site ?? Astro.url);
     </script>
   </head>
   <body>
-    <a class="button primary skip" href="#content">Skip to content</a>
-    <header>
-      {title && <a class="button" href={home}>Home</a>}
-      <nav>
-        <a class="button" href={`${home}#projects`}>Projects</a>
-        <ThemeToggle client:load />
-      </nav>
-    </header>
-    <main id="content"><slot /></main>
-    <footer>
-      <p>Get in touch</p>
-      <ContactLinks />
-    </footer>
-    <script>
-      // Fade in blocks that start below the screen, once each.
-      const observer = new IntersectionObserver((entries) => {
-        for (const { isIntersecting, target } of entries) {
-          if (!isIntersecting) continue;
-          (target as HTMLElement).dataset.reveal = 'shown';
-          observer.unobserve(target);
-        }
-      }, { rootMargin: '0px 0px -5% 0px' });
-      for (const el of document.querySelectorAll<HTMLElement>('.projects li, .prose > *, footer')) {
-        if (el.getBoundingClientRect().top < innerHeight) continue;
-        el.dataset.reveal = 'hidden';
-        observer.observe(el);
-      }
-    </script>
+    <a class="button skip" href="#content">Skip to content</a>
+    <slot />
   </body>
 </html>

@@ -3,6 +3,7 @@ title: NovaSpots
 summary: A campus map for finding a free room to study in.
 cover: ./novaspots-cover.png
 order: 3
+color: '#8ddb4a'
 stack: [React, Leaflet, Tailwind CSS]
 links:
   - label: Open the app

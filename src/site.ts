@@ -2,8 +2,13 @@
 export const site = {
   name: 'Miguel Lourenço',
   tagline: 'Software engineer with a Master’s in Computer Science',
+  heading: 'I build web applications',
   intro:
-    'I build web applications, from the interface to the backend. My thesis at NOVA FCT was on finding genes, foods and other entities in biomedical papers, and before that I was a frontend intern at Processware.',
+    'From the interface to the backend. My thesis at NOVA FCT was on finding genes, foods and other entities in biomedical papers, and before that I was a frontend intern at Processware.',
+
+  // Menu colours for About and Contact. Each project sets its own.
+  color: '#ffd400',
+  contactColor: '#ff8ac6',
 
   // Empty links are hidden on the published site.
   links: [
