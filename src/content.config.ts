@@ -13,6 +13,8 @@ export const collections = {
         order: z.number(),
         color: z.string(),
         menu: z.string().optional(), // a shorter title for the menu
+        // How the page signs off, with one capital in brackets: "all [C]aught up"
+        ending: z.string().regex(/^[^[\]]*\[[A-Z]\][^[\]]*$/).optional(),
         stack: z.array(z.string()).default([]),
         results: z
           .object({

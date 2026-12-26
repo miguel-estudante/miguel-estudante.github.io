@@ -1,0 +1,10 @@
+---
+// A heading in cut-out letters. Screen readers get the plain text.
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<h2 class="cutout" aria-label={text}>
+  {text.split(' ').map((word) => (
+    <span class="word" aria-hidden="true">{[...word].map((letter) => <span>{letter}</span>)}</span>
+  ))}
+</h2>

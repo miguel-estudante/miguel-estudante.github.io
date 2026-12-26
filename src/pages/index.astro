@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import ContactLinks from '../components/ContactLinks.astro';
+import CutOut from '../components/CutOut.astro';
 import Logos from '../components/Logos.astro';
 import ThemeToggle from '../components/ThemeToggle';
 import Base from '../layouts/Base.astro';
@@ -35,7 +36,6 @@ const items = [
     <ThemeToggle client:load />
     <div class="left">
       <h1 class="name">{site.name}</h1>
-      <p class="role">{site.tagline}</p>
       <nav aria-label="Menu">
         <ul class="menu" style={`--n: ${items.length}`}>
           {items.map(({ id, label, color, page }, i) => (
@@ -72,7 +72,7 @@ const items = [
       <section class="panel" id="panel-contact">
         <div class="pic">{portrait && <Image class="portrait" src={portrait.default} alt="" width={960} height={960} fit="cover" loading="eager" />}</div>
         <div class="box">
-          <h2>Get in touch</h2>
+          <CutOut text="Get in touch" />
           {email && <p>{email}</p>}
           <ContactLinks />
         </div>
@@ -106,10 +106,7 @@ const items = [
         while (flood.children.length > 3) flood.firstChild.remove();
         root.style.setProperty('--c', current.dataset.color);
       };
-      const fromHash = () => {
-        const id = location.hash.slice(1);
-        select(id === 'projects' ? items[1] : items.find((item) => item.dataset.id === id));
-      };
+      const fromHash = () => select(items.find((item) => item.dataset.id === location.hash.slice(1)));
 
       fromHash();
       if (!flood.children.length) paint();

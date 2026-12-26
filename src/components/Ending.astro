@@ -1,0 +1,80 @@
+---
+// A page's sign-off, such as "all [C]aught up", with a count of the endings a visitor has reached.
+// Reaching every ending plays the credits, a secret last one.
+import { getCollection } from 'astro:content';
+import { site } from '../site';
+
+interface Props { text: string }
+const [before, letter, after] = Astro.props.text.split(/[[\]]/);
+
+const projects = (await getCollection('projects', ({ body }) => Boolean(body?.trim())))
+  .sort((a, b) => a.data.order - b.data.order);
+const colors = new Map<string, string>(); // by letter
+for (const { ending, color } of [...projects.map(({ data }) => data), { ending: site.notFoundEnding, color: site.color }]) {
+  const found = ending?.match(/\[(.)\]/)?.[1];
+  if (found && !colors.has(found)) colors.set(found, color);
+}
+const email = site.links.find(({ href }) => href.startsWith('mailto:'))?.href;
+---
+<div class="ending" data-letter={letter} data-letters={[...colors.keys()].join('')}>
+  <p>{before}<b>{letter}</b>{after}</p>
+  <small><span></span> <button type="button" hidden>Play the credits</button></small>
+</div>
+<dialog class="credits" aria-labelledby="credits-title">
+  <div class="curtain" aria-hidden="true">
+    {[...colors].map(([name, color], i) => <i style={`--f: ${color}; --i: ${i}`}>{name}</i>)}
+  </div>
+  <div class="roll">
+    <h2 id="credits-title"><b>E</b>nd credits</h2>
+    <dl>
+      <dt>A site by</dt><dd>{site.name}</dd>
+      <dt>Starring</dt>{projects.map(({ data }) => <dd>{data.title}</dd>)}
+      <dt>Special thanks to</dt><dd>You, for reading every page to the end</dd>
+    </dl>
+    <p>If you know which game the endings come from, say hello.</p>
+    <form class="links" method="dialog">
+      <button class="button">Close</button>
+      {email && <a class="button" href={email}>Say hello</a>}
+    </form>
+  </div>
+</dialog>
+<script>
+  // An ending counts once its page has been read to the bottom.
+  const ending = document.querySelector<HTMLElement>('.ending')!;
+  const count = ending.querySelector('span')!;
+  const replay = ending.querySelector('button')!;
+  const credits = document.querySelector<HTMLDialogElement>('.credits')!;
+  const { letter = '', letters = '' } = ending.dataset;
+
+  // The credits are one more ending than there should be.
+  const showCount = (seen: number) => { count.textContent = `${seen} of ${letters.length} endings seen`; };
+  const unlock = () => {
+    showCount(letters.length + 1);
+    replay.hidden = false;
+  };
+  replay.addEventListener('click', () => credits.showModal());
+
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    let seen = letter;
+    let played = false;
+    try {
+      const saved = localStorage.getItem('endings') ?? '';
+      seen = [...letters].filter((l) => l === letter || saved.includes(l)).join('');
+      localStorage.setItem('endings', seen);
+      played = localStorage.getItem('credits') === 'played';
+    } catch {
+      // Storage is blocked, so only this ending counts.
+    }
+    showCount(seen.length);
+    if (seen.length < letters.length) return;
+    if (played) return unlock();
+    // Leaves time to read the full count first.
+    setTimeout(() => {
+      credits.showModal();
+      localStorage.setItem('credits', 'played');
+      unlock();
+    }, 1200);
+  }, { threshold: 0.5 }).observe(ending);
+</script>

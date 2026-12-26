@@ -3,7 +3,8 @@ title: Biomedical entity recognition
 summary: My thesis on training models to tag entities in gut-brain papers.
 cover: ./biomedical-ner.svg
 order: 2
-color: '#3fd2c7'
+color: '#a6afa4'
+ending: '[F]ound in text'
 menu: Biomedical entities
 stack: [Python, PyTorch, GLiNER, Qwen3, DeepSeek]
 results:

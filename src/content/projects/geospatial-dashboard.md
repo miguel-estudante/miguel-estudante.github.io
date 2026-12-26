@@ -3,7 +3,8 @@ title: Geospatial dashboard
 summary: A map for exploring road accidents in the UK.
 cover: ./geospatial-dashboard-cover.png
 order: 4
-color: '#5aa9ff'
+color: '#a3acb1'
+ending: '[M]ap folded'
 stack: [JavaScript, Leaflet, Turf, Tailwind CSS, Express, PostgreSQL]
 links:
   - label: Code

@@ -11,11 +11,11 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, summary, color, stack, links, results } = project.data;
+const { title, summary, color, ending, stack, links, results } = project.data;
 const { Content } = await render(project);
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
-<Page title={title} description={summary} lead={summary} color={color}>
+<Page title={title} description={summary} lead={summary} color={color} ending={ending}>
   <Fragment slot="opening">
     {stack.length > 0 && <p class="stack"><Logos>{stack.map((name) => <span>{name}</span>)}</Logos></p>}
     {links.length > 0 && (

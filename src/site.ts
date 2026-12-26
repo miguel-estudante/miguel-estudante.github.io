@@ -1,14 +1,18 @@
 // Everything personal on the landing page is edited here.
 export const site = {
   name: 'Miguel Lourenço',
-  tagline: 'Software engineer with a Master’s in Computer Science',
-  heading: 'I build web applications',
+  // Shown in search results and link previews, not on the page.
+  tagline: 'Junior software engineer with a Master’s in Computer Science',
+  heading: 'Junior software engineer',
   intro:
-    'From the interface to the backend. My thesis at NOVA FCT was on finding genes, foods and other entities in biomedical papers, and before that I was a frontend intern at Processware.',
+    'I build web applications, from the interface to the backend. I have a Master’s in Computer Science from NOVA FCT. For my thesis, I trained AI models to read research on the gut and the brain and pick out what each paper mentions, such as bacteria and diseases. Before that I was a frontend intern at Processware.',
 
   // Menu colours for About and Contact. Each project sets its own.
-  color: '#ffd400',
-  contactColor: '#ff8ac6',
+  color: '#c6bd9f',
+  contactColor: '#c2a8a2',
+
+  // How the page-not-found screen signs off. Each project sets its own ending.
+  notFoundEnding: '[L]ost',
 
   // Empty links are hidden on the published site.
   links: [

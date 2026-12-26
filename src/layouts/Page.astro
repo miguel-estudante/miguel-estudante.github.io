@@ -2,10 +2,11 @@
 // Every page except the home page: a coloured opening, text to read, and the contact links.
 import Base from './Base.astro';
 import ContactLinks from '../components/ContactLinks.astro';
+import Ending from '../components/Ending.astro';
 import ThemeToggle from '../components/ThemeToggle';
 
-interface Props { title: string; description?: string; lead: string; color?: string }
-const { title, description, lead, color } = Astro.props;
+interface Props { title: string; description?: string; lead: string; color?: string; ending?: string }
+const { title, description, lead, color, ending } = Astro.props;
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <Base title={title} description={description} color={color}>
@@ -13,7 +14,6 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <header class="opening">
       <nav>
         <a class="button" href={home}>Home</a>
-        <a class="button" href={`${home}#projects`}>Projects</a>
         <ThemeToggle client:load />
       </nav>
       <h1 class="name">{title}</h1>
@@ -23,7 +23,22 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <div class="prose"><slot /></div>
   </main>
   <footer>
-    <p>Get in touch</p>
+    {ending ? <Ending text={ending} /> : <p>Get in touch</p>}
     <ContactLinks />
   </footer>
+  <script>
+    // Fade in blocks that start below the screen, once each.
+    const observer = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        (target as HTMLElement).dataset.reveal = 'shown';
+        observer.unobserve(target);
+      }
+    }, { rootMargin: '0px 0px -5% 0px' });
+    for (const el of document.querySelectorAll<HTMLElement>('.prose > *, footer')) {
+      if (el.getBoundingClientRect().top < innerHeight) continue;
+      el.dataset.reveal = 'hidden';
+      observer.observe(el);
+    }
+  </script>
 </Base>

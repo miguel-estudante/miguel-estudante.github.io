@@ -9,7 +9,7 @@ Astro and React, deployed to GitHub Pages.
 
 - Name, text and links: `src/site.ts`
 - Photo: save it as `src/assets/portrait.jpg` (png and webp also work)
-- Projects: one Markdown file each in `src/content/projects/`, with its cover image beside it. `color` is its colour in the menu and on its page, and `menu` is an optional shorter title for the menu. Text below the frontmatter becomes the project's page; without any, the menu item only shows its panel. `stack`, `links` and `results` (a before and after chart) are optional
+- Projects: one Markdown file each in `src/content/projects/`, with its cover image beside it. `color` is its colour in the menu and on its page, and `menu` is an optional shorter title for the menu. `ending` is the sign-off at the bottom of the page, with one capital in brackets, such as `all [C]aught up`; give each project a different letter, because visitors see a count of the ones they have reached, and finding them all plays the credits in `src/components/Ending.astro`. Text below the frontmatter becomes the project's page; without any, the menu item only shows its panel. `stack`, `links` and `results` (a before and after chart) are optional
 
 `npm run dev` shows reminders for missing links. The published site hides them.
 

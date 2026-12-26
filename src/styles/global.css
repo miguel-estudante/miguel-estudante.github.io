@@ -1,17 +1,17 @@
 /* --c is the colour of the current menu item or project, set on <html>.
-   Light floods the page with it. Dark keeps the page black and uses it for the slabs. */
+   Light floods the page with it. Dark keeps the page dark and uses it for the slabs. */
 :root {
-  --ink: #0d0d0d;
-  --white: #ffffff;
+  --ink: #2f2d27;
+  --white: #f2eee3;
   --ground: light-dark(var(--c), var(--ink));
   --text: light-dark(var(--ink), var(--white));
   --slab: light-dark(var(--ink), var(--c));
   --on-slab: light-dark(var(--white), var(--ink));
   --key: light-dark(var(--c), var(--ink)); /* buttons on a slab */
   --on-key: light-dark(var(--ink), var(--c));
-  --key-hover: light-dark(var(--white), #333333);
+  --key-hover: light-dark(var(--white), #4a473e);
   --paper: light-dark(var(--white), var(--ink));
-  --bar-before: light-dark(#8a8a8a, #7a7a7a);
+  --bar-before: light-dark(#7d786a, #7c7764);
   --edge: light-dark(#0000001f, #ffffff2e);
   --display: 'Sofia Sans Extra Condensed', Impact, sans-serif;
   --body: 'Sofia Sans Variable', system-ui, sans-serif;
@@ -42,7 +42,7 @@ img { display: block; max-width: 100%; height: auto; }
   white-space: nowrap;
   transform: skewX(-8deg);
 }
-.button:hover { background: light-dark(#3a3a3a, var(--white)); }
+.button:hover { background: light-dark(#4a473e, var(--white)); }
 .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .skip { position: absolute; left: var(--side); top: 0.5rem; z-index: 5; translate: 0 -200%; }
 .skip:focus { translate: 0; }
@@ -69,15 +69,16 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 /* Home. */
+/* Turning on its right corner keeps the end of the name on the screen at any width. */
+.pause .name { transform-origin: 100% 0; }
 .pause { position: relative; isolation: isolate; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); column-gap: 3vw; overflow: clip; background: var(--ground); }
 .pause .theme { position: absolute; z-index: 4; top: 6px; right: 10px; }
 .flood { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
 .flood i { position: absolute; inset: 0 -30%; background: light-dark(var(--f), var(--ink)); transform: skewX(-16deg); }
 .left { display: flex; flex-direction: column; gap: clamp(12px, 3vh, 30px); padding: clamp(20px, 4vh, 44px) 0 24px; }
-.role { padding-left: var(--side); font-size: clamp(1.0625rem, 1.5vw, 1.375rem); font-weight: 700; line-height: 1.3; }
 .left nav { margin-top: auto; }
 /* --n is the number of items, so a longer menu still fits the screen. */
-.menu { isolation: isolate; display: grid; justify-items: start; padding-left: var(--side); font-size: clamp(2.375rem, min(5.1vw, 56vh / var(--n)), 6.75rem); line-height: 0.98; transform: rotate(-4deg); transform-origin: 0 100%; }
+.menu { isolation: isolate; display: grid; justify-items: start; padding-left: var(--side); font-size: clamp(1.875rem, min(3.7vw, 44vh / var(--n)), 5rem); line-height: 0.98; transform: rotate(-4deg); transform-origin: 0 100%; }
 .menu a { position: relative; display: block; padding: 0.03em 0.26em 0.05em 0.1em; white-space: nowrap; }
 .menu a::before { content: ''; position: absolute; z-index: -1; inset: 0.02em 0 0 -0.12em; background: var(--slab); clip-path: polygon(0.16em 0, 100% 0, calc(100% - 0.2em) 100%, 0 100%); transform: scaleX(0); transform-origin: 0 50%; }
 .menu a[aria-current] { color: var(--on-slab); transform: translateX(0.34em); }
@@ -94,6 +95,14 @@ html:not(.js) .panel { grid-area: auto; }
 .box { position: relative; display: grid; gap: 0.625rem; margin: -54px 24px 0 -5vw; padding: 22px 26px 24px 30px; background: var(--slab); color: var(--on-slab); clip-path: polygon(0 0, 100% 10px, calc(100% - 14px) 100%, 10px calc(100% - 8px)); transform: rotate(-2deg); }
 .box h2 { font-size: 2.75rem; }
 .box p { max-width: 56ch; }
+
+/* Cut-out letters on the Contact panel, always on one line. */
+.box .cutout { display: flex; gap: 0.5em; padding-block: 0.15em; font-size: min(1.5rem, 5.5vw); line-height: 1; white-space: nowrap; }
+.word { display: flex; align-items: center; gap: 0.08em; }
+.word > span { padding: 0.12em 0.2em; background: var(--white); color: var(--ink); font: 700 1em/1 Georgia, serif; text-transform: none; rotate: -4deg; }
+.word > :nth-child(2n) { background: var(--key); color: var(--on-key); font: italic 900 1.2em/0.9 var(--display); text-transform: uppercase; rotate: 3deg; }
+.word > :nth-child(3n) { background: var(--slab); color: var(--on-slab); font: 700 1em/1 'Courier New', monospace; text-transform: uppercase; outline: 1px solid; rotate: -2deg; }
+.word > :nth-child(4n) { font: 800 1.05em/1 var(--body); text-transform: none; rotate: 5deg; }
 .box .button { background: var(--key); color: var(--on-key); }
 .box .button:hover { background: var(--key-hover); }
 .box :focus-visible { outline-color: var(--on-slab); outline-offset: -5px; }
@@ -103,10 +112,10 @@ html:not(.js) .panel { grid-area: auto; }
   .pause { grid-template-columns: minmax(0, 1fr); align-content: start; }
   .left { padding-bottom: 0; }
   .name { font-size: 15vw; }
-  .role { padding-right: 76px; }
-  .pause .theme { top: calc(15vw + 58px); right: 14px; }
-  .left nav { margin-top: 0; }
-  .menu { font-size: min(10.5vw, 3.375rem); }
+  .pause .theme { top: calc(23vw + 58px); right: 14px; }
+  .left nav { margin-top: 8vw; }
+  .menu { font-size: min(8.5vw, 2.75rem); }
+  .menu a { padding-block: 0.1em 0.12em; }
   .stage { padding: 34px var(--side) 30px; }
   .panel { grid-template-rows: 240px auto; }
   .pic { min-height: 0; border-width: 7px; }
@@ -152,9 +161,40 @@ html:not(.js) .panel { grid-area: auto; }
 
 footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 2.5rem var(--side); background: var(--slab); color: var(--on-slab); }
 footer p { font: italic 900 clamp(2.75rem, 5vw, 4.5rem)/0.95 var(--display); text-transform: uppercase; }
+.ending b { display: inline-block; margin-inline: 0.05em; padding: 0.08em 0.16em 0 0.12em; background: var(--key); color: var(--on-key); font-weight: inherit; }
+.ending button { padding: 0.5rem 0; margin-block: -0.5rem; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.ending button:hover { text-decoration-thickness: 2px; }
+.ending button:focus-visible { outline-color: var(--on-slab); }
+.ending small { display: block; min-height: 1.5em; margin-top: 0.5rem; font-size: 0.9375rem; }
 footer .button { background: var(--key); color: var(--on-key); }
 footer .button:hover { background: var(--key-hover); }
 footer .button:focus-visible { outline-color: var(--on-slab); }
+
+/* The credits, after every ending has been seen. Dark in both themes. */
+html:has(.credits[open]) { overflow: hidden; }
+.credits { width: 100%; max-width: none; height: 100%; max-height: none; padding: 0; border: 0; background: var(--ink); color: var(--white); }
+.roll { display: grid; align-content: center; justify-items: start; gap: 1.5rem; min-height: 100%; padding: 2.5rem var(--side); }
+.credits h2 { font-size: clamp(3.25rem, 11vw, 8.5rem); transform: rotate(-4deg); transform-origin: 0 100%; }
+.credits h2 b { display: inline-block; margin-right: 0.05em; padding: 0.08em 0.14em 0 0.1em; background: var(--c); color: var(--ink); font-weight: inherit; }
+.credits p { font: inherit; font-size: 1.125rem; text-transform: none; }
+.credits dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.125rem 1.5rem; font-size: 1.125rem; }
+.credits dt { grid-column: 1; }
+.credits dd { grid-column: 2; font-weight: 700; }
+.credits dd + dt, .credits dd + dt + dd { margin-top: 0.75rem; }
+.credits .button { border: 0; background: var(--c); color: var(--ink); font: 700 1.0625rem/1.5 var(--body); cursor: pointer; }
+.credits .button:hover { background: var(--white); }
+.credits .button:focus-visible { outline-color: var(--white); }
+.curtain { position: fixed; z-index: 1; inset: 0 -8vh; display: flex; overflow: hidden; pointer-events: none; transform: skewX(-8deg); --x: 0; --y: 101%; }
+.curtain i { flex: 1; display: grid; place-items: center; margin: 0 -1px -1px 0; background: var(--f); color: var(--ink); font: italic 900 min(26vw, 60vh)/1 var(--display); animation: 2.2s var(--ease) calc(var(--i) * 0.12s) both; }
+@media (orientation: portrait) {
+  .curtain { inset: -8vw 0; flex-direction: column; transform: skewY(-8deg); --x: 101%; --y: 0; }
+  .curtain i { font-size: 15vh; }
+}
+@media (max-width: 30rem) {
+  .credits dl { grid-template-columns: minmax(0, 1fr); }
+  .credits dl > * { grid-column: 1; }
+  .credits dd + dt + dd { margin-top: 0; }
+}
 
 /* Motion. --d holds the first panel back until the name has arrived. */
 @media (prefers-reduced-motion: no-preference) {
@@ -162,21 +202,31 @@ footer .button:focus-visible { outline-color: var(--on-slab); }
   .menu a::before { transition: transform 0.3s var(--ease); }
   .flood i { animation: flood 0.6s var(--ease); }
   .name { animation: name 0.6s var(--ease) 0.1s backwards; }
-  .role, .lead, .opening .stack, .opening .links { animation: fade 0.4s ease-out 0.55s backwards; }
+  .lead, .opening .stack, .opening .links { animation: fade 0.4s ease-out 0.55s backwards; }
   .menu li { animation: item 0.55s var(--ease) calc(0.35s + var(--i) * 70ms) backwards; }
   .pic { animation: pic 0.6s var(--ease) var(--d, 0s) backwards; }
   .box { animation: box 0.55s var(--ease) calc(var(--d, 0s) + 0.1s) backwards; }
+  .curtain i { animation-name: curtain; }
 }
 /* Fades only, for visitors who ask for less motion. */
 @media (prefers-reduced-motion: reduce) {
   .flood i, .name, .pic, .box { animation: fade 0.45s ease-out backwards; }
   .menu li { animation: fade 0.5s ease-out calc(0.2s + var(--i) * 90ms) backwards; }
+  .curtain i { animation-name: curtain-fade; }
 }
+.roll > * { animation: fade 0.5s ease-out 2.3s backwards; }
+@keyframes curtain { from { transform: translate(var(--x), var(--y)); } 25%, 70% { transform: none; } to { transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y))); visibility: hidden; } }
+@keyframes curtain-fade { from { opacity: 0; } 25%, 70% { opacity: 1; } to { opacity: 0; visibility: hidden; } }
 @keyframes flood { from { transform: translateX(-130%) skewX(-16deg); } }
 @keyframes name { from { transform: translateX(-110%) rotate(-4deg); } }
 @keyframes item { from { transform: translateX(-110%); } }
 @keyframes pic { from { opacity: 0; transform: translateX(50%) rotate(16deg); } }
 @keyframes box { from { opacity: 0; transform: translateY(80px) rotate(5deg); } }
 @keyframes fade { from { opacity: 0; } }
+
+/* Blocks that fade in as a project page is scrolled. */
+[data-reveal] { transition: opacity 0.7s var(--ease), translate 0.7s var(--ease); }
+[data-reveal='hidden'] { opacity: 0; translate: 0 2rem; }
+@media (prefers-reduced-motion: reduce) { [data-reveal='hidden'] { translate: none; } }
 
 .switching * { transition: none !important; }
