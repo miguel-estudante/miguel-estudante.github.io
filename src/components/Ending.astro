@@ -75,6 +75,6 @@ const email = site.links.find(({ href }) => href.startsWith('mailto:'))?.href;
       credits.showModal();
       localStorage.setItem('credits', 'played');
       unlock();
-    }, 1200);
+    }, 2500);
   }, { threshold: 0.5 }).observe(ending);
 </script>

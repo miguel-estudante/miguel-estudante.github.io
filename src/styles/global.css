@@ -170,20 +170,20 @@ footer .button { background: var(--key); color: var(--on-key); }
 footer .button:hover { background: var(--key-hover); }
 footer .button:focus-visible { outline-color: var(--on-slab); }
 
-/* The credits, after every ending has been seen. Dark in both themes. */
+/* The credits, after every ending has been seen. */
 html:has(.credits[open]) { overflow: hidden; }
-.credits { width: 100%; max-width: none; height: 100%; max-height: none; padding: 0; border: 0; background: var(--ink); color: var(--white); }
+.credits { width: 100%; max-width: none; height: 100%; max-height: none; padding: 0; border: 0; background: var(--ground); color: var(--text); }
 .roll { display: grid; align-content: center; justify-items: start; gap: 1.5rem; min-height: 100%; padding: 2.5rem var(--side); }
 .credits h2 { font-size: clamp(3.25rem, 11vw, 8.5rem); transform: rotate(-4deg); transform-origin: 0 100%; }
-.credits h2 b { display: inline-block; margin-right: 0.05em; padding: 0.08em 0.14em 0 0.1em; background: var(--c); color: var(--ink); font-weight: inherit; }
+.credits h2 b { display: inline-block; margin-right: 0.05em; padding: 0.08em 0.14em 0 0.1em; background: var(--slab); color: var(--on-slab); font-weight: inherit; }
 .credits p { font: inherit; font-size: 1.125rem; text-transform: none; }
 .credits dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.125rem 1.5rem; font-size: 1.125rem; }
 .credits dt { grid-column: 1; }
 .credits dd { grid-column: 2; font-weight: 700; }
 .credits dd + dt, .credits dd + dt + dd { margin-top: 0.75rem; }
-.credits .button { border: 0; background: var(--c); color: var(--ink); font: 700 1.0625rem/1.5 var(--body); cursor: pointer; }
-.credits .button:hover { background: var(--white); }
-.credits .button:focus-visible { outline-color: var(--white); }
+.credits .button { border: 0; background: var(--slab); color: var(--on-slab); font: 700 1.0625rem/1.5 var(--body); cursor: pointer; }
+.credits .button:hover { background: light-dark(#4a473e, var(--white)); }
+.credits .button:focus-visible { outline-color: var(--text); }
 .curtain { position: fixed; z-index: 1; inset: 0 -8vh; display: flex; overflow: hidden; pointer-events: none; transform: skewX(-8deg); --x: 0; --y: 101%; }
 .curtain i { flex: 1; display: grid; place-items: center; margin: 0 -1px -1px 0; background: var(--f); color: var(--ink); font: italic 900 min(26vw, 60vh)/1 var(--display); animation: 2.2s var(--ease) calc(var(--i) * 0.12s) both; }
 @media (orientation: portrait) {

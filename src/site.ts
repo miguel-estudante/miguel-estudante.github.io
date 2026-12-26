@@ -5,7 +5,7 @@ export const site = {
   tagline: 'Junior software engineer with a Master’s in Computer Science',
   heading: 'Junior software engineer',
   intro:
-    'I build web applications, from the interface to the backend. I have a Master’s in Computer Science from NOVA FCT. For my thesis, I trained AI models to read research on the gut and the brain and pick out what each paper mentions, such as bacteria and diseases. Before that I was a frontend intern at Processware.',
+    'I enjoy building web applications, from the interface to the backend. I have a Master’s in Computer Science from NOVA FCT. For my thesis, I trained AI models to read research on the gut and the brain and pick out what each paper mentions, such as bacteria and diseases. Before that I was a frontend intern at Processware.',
 
   // Menu colours for About and Contact. Each project sets its own.
   color: '#c6bd9f',
